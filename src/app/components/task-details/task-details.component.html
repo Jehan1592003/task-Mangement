@@ -1,0 +1,57 @@
+<!-- task-details.component.html -->
+
+<!-- حالة التحميل -->
+<div *ngIf="isLoading" class="loading-container">
+  <div class="spinner"></div>
+  <p>جاري تحميل بيانات المهمة...</p>
+</div>
+
+<!-- حالة الخطأ -->
+<div *ngIf="errorMessage" class="error-container">
+  <div class="alert alert-danger">
+    <strong>خطأ!</strong> {{ errorMessage }}
+  </div>
+  <button class="btn btn-primary" routerLink="/tasks">العودة إلى القائمة</button>
+</div>
+
+<!-- عرض التفاصيل -->
+<div *ngIf="!isLoading && !errorMessage && task">
+  <div class="details-container">
+    <div class="card">
+      <div class="card-header">
+        <h2>تفاصيل المهمة</h2>
+      </div>
+      <div class="card-body">
+        <div class="detail-item">
+          <label>رقم المهمة:</label>
+          <span>{{ task.id }}</span>
+        </div>
+        
+        <div class="detail-item">
+          <label>العنوان:</label>
+          <h3>{{ task.title }}</h3>
+        </div>
+        
+        <div class="detail-item">
+          <label>الوصف:</label>
+          <p>{{ task.description }}</p>
+        </div>
+        
+        <div class="detail-item">
+          <label>الحالة:</label>
+          <span class="status-badge" [class.completed]="task.completed">
+            {{ task.completed ? 'مكتملة ✅' : 'غير مكتملة ❌' }}
+          </span>
+        </div>
+      </div>
+      <div class="card-footer">
+        <button class="btn btn-secondary" routerLink="/tasks">
+          ← العودة إلى القائمة
+        </button>
+        <button class="btn btn-primary" [routerLink]="['/tasks/edit', task.id]">
+          ✏️ تعديل المهمة
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
